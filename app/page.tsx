@@ -26,6 +26,25 @@ export default function Home() {
   const total = products.reduce((sum,p) => sum + p.price * (cart[p.id] || 0), 0);
   const add = (id:number) => { setCart(c => ({...c, [id]:(c[id]||0)+1})); setNotice("Zum Warenkorb hinzugefügt"); window.setTimeout(() => setNotice(""), 1800); };
   const change = (id:number, delta:number) => setCart(c => { const n=(c[id]||0)+delta; const next={...c}; if(n<=0) delete next[id]; else next[id]=n; return next; });
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const startCheckout = async () => {
+    setCheckoutLoading(true);
+    setNotice("");
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: Object.entries(cart).map(([id, quantity]) => ({ id: Number(id), quantity })) })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Checkout konnte nicht gestartet werden.");
+      if (data.url) window.location.assign(data.url);
+      else throw new Error("Keine Checkout-Adresse erhalten.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Checkout momentan nicht verfügbar.");
+      setCheckoutLoading(false);
+    }
+  };
 
   return <main>
     <div className="announcement">Kleine Ideen. Groß gemacht. <span>Entdecke Printo <ArrowRight size={13}/></span></div>
@@ -66,7 +85,7 @@ export default function Home() {
 
     {notice&&<div className="toast"><Check size={16}/>{notice}</div>}
     {cartOpen&&<div className="overlay" onClick={()=>setCartOpen(false)}><aside className="cart-drawer" onClick={e=>e.stopPropagation()}><div className="cart-head"><div><span className="eyebrow">DEINE AUSWAHL</span><h2>Warenkorb <span>({count})</span></h2></div><button className="icon-btn" onClick={()=>setCartOpen(false)} aria-label="Schließen"><X/></button></div>
-      {count===0?<div className="cart-empty"><ShoppingBag size={34}/><h3>Dein Warenkorb ist leer.</h3><p>Entdecke etwas Schönes für deinen Alltag.</p><button className="btn-primary" onClick={()=>setCartOpen(false)}>Weiter shoppen</button></div>:<><div className="cart-items">{products.filter(p=>cart[p.id]).map(p=><div className="cart-item" key={p.id}><img src={p.image} alt=""/><div className="cart-item-info"><h3>{p.name}</h3><b>{p.price.toFixed(2).replace(".",",")} €</b><div className="quantity"><button onClick={()=>change(p.id,-1)} aria-label="Menge verringern"><Minus size={13}/></button><span>{cart[p.id]}</span><button onClick={()=>change(p.id,1)} aria-label="Menge erhöhen"><Plus size={13}/></button><button className="remove" onClick={()=>setCart(c=>{const n={...c};delete n[p.id];return n;})} aria-label="Entfernen"><Trash2 size={14}/></button></div></div></div>)}</div><div className="cart-summary"><div><span>Zwischensumme</span><strong>{total.toFixed(2).replace(".",",")} €</strong></div><small>Versandkosten werden im nächsten Schritt ergänzt.</small><button className="btn-primary checkout" onClick={()=>setNotice("Der Checkout wird eingerichtet. Bestellungen sind noch nicht aktiv.")}>Zur Kasse <ArrowRight size={17}/></button><p className="checkout-hint">Der Bestellabschluss wird vor dem Verkaufsstart aktiviert.</p></div></>}
+      {count===0?<div className="cart-empty"><ShoppingBag size={34}/><h3>Dein Warenkorb ist leer.</h3><p>Entdecke etwas Schönes für deinen Alltag.</p><button className="btn-primary" onClick={()=>setCartOpen(false)}>Weiter shoppen</button></div>:<><div className="cart-items">{products.filter(p=>cart[p.id]).map(p=><div className="cart-item" key={p.id}><img src={p.image} alt=""/><div className="cart-item-info"><h3>{p.name}</h3><b>{p.price.toFixed(2).replace(".",",")} €</b><div className="quantity"><button onClick={()=>change(p.id,-1)} aria-label="Menge verringern"><Minus size={13}/></button><span>{cart[p.id]}</span><button onClick={()=>change(p.id,1)} aria-label="Menge erhöhen"><Plus size={13}/></button><button className="remove" onClick={()=>setCart(c=>{const n={...c};delete n[p.id];return n;})} aria-label="Entfernen"><Trash2 size={14}/></button></div></div></div>)}</div><div className="cart-summary"><div><span>Zwischensumme</span><strong>{total.toFixed(2).replace(".",",")} €</strong></div><small>Versandkosten werden im nächsten Schritt ergänzt.</small><button className="btn-primary checkout" onClick={startCheckout} disabled={checkoutLoading}>{checkoutLoading ? "Checkout wird geöffnet …" : <>Sicher zur Kasse <ArrowRight size={17}/></>}</button><p className="checkout-hint">Sichere Zahlung über Stripe. Aktuell nur nach Einrichtung der Zahlungsdaten verfügbar.</p></div></>}
     </aside></div>}
   </main>;
 }
