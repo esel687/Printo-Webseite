@@ -10,7 +10,7 @@ const products: Product[] = [
   { id: 3, name: "Loop Cable Holder", category: "Gadgets", price: 6.90, description: "Damit Kabel genau dort bleiben, wo du sie brauchst.", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1000&q=85", tag: "Neu" },
   { id: 4, name: "Pixel Controller Dock", category: "Gaming", price: 19.90, description: "Ein stilvoller Platz für deinen Controller.", image: "https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=1000&q=85" },
   { id: 5, name: "Pebble Planter", category: "Wohnen", price: 12.90, description: "Ein ruhiger Akzent für Pflanzen und kleine Räume.", image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1000&q=85" },
-  { id: 6, name: "Flex Fidget", category: "Fidget Toys", price: 8.90, description: "Ein bewegliches kleines Objekt für kreative Pausen.", image: "https://images.unsplash.com/photo-玩?auto=format&fit=crop&w=1000&q=85" }
+  { id: 6, name: "Flex Fidget", category: "Fidget Toys", price: 8.90, description: "Ein bewegliches kleines Objekt für kreative Pausen.", image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1000&q=85" }
 ];
 const categories = ["Alle", "Gaming", "Gadgets", "Schreibtisch", "Wohnen", "Fidget Toys"];
 
