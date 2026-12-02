@@ -12,7 +12,7 @@ const catalog = {
 
 export async function POST(request: Request) {
   const secretKey = process.env.STRIPE_SECRET_KEY;
-  if (!secretKey) {
+  if (!secretKey || !secretKey.startsWith("sk_test_")) {
     return NextResponse.json(
       { error: "Der Checkout ist noch nicht freigeschaltet. Die Zahlungsdaten müssen zuerst von einem erwachsenen Shop-Betreiber eingerichtet werden." },
       { status: 503 }
