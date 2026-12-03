@@ -30,3 +30,19 @@
 .toast{animation:rise-in .25s ease both}
 .checkout:disabled{opacity:.7;cursor:wait;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+.category-section{padding:72px 10% 18px;background:#fff}
+.category-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}
+.category-heading h2{font:600 clamp(30px,3.4vw,43px) 'Manrope',sans-serif;letter-spacing:-.06em;margin:12px 0 0}
+.category-heading h2 em{font-style:normal;color:var(--orange)}
+.category-all{display:inline-flex;align-items:center;gap:9px;border:0;background:transparent;color:var(--orange-dark);font-size:11px;font-weight:700;padding:10px 0}
+.category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.category-card{position:relative;min-height:155px;text-align:left;border:1px solid #eee9e4;background:linear-gradient(145deg,#fff,#faf8f5);border-radius:8px;padding:18px 15px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.category-card:hover,.category-card.selected{transform:translateY(-4px);border-color:#f5b18c;box-shadow:0 12px 28px #e96d2914}
+.category-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#fff0e7;font-size:19px}
+.category-card strong{font:700 13px 'Manrope',sans-serif}
+.category-card small{font-size:10px;line-height:1.5;color:#8a837d;max-width:145px}
+.category-arrow{position:absolute;right:13px;bottom:14px;color:var(--orange)}
+@media(max-width:850px){.category-section{padding:60px 7% 10px}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.category-section{padding:50px 7% 8px}.category-heading{align-items:flex-start;gap:12px}.category-heading h2{font-size:32px}.category-all{white-space:nowrap;margin-top:18px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{min-height:140px;padding:14px}.category-card small{font-size:9px}}
