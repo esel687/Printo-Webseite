@@ -56,7 +56,7 @@ export default function Home() {
   return <main>
     <div className="announcement">Kleine Ideen. Groß gemacht. <span>Entdecke Printo <ArrowRight size={13}/></span></div>
     <header className="header">
-      <a className="logo" href="#">printo<span>.</span></a>
+      <a className="logo" href="#"><img src="/printo-logo.svg" alt="Printo – 3D Druck Online Shop"/></a>
       <nav className={mobileOpen ? "nav nav-open" : "nav"}>
         <a href="#shop" onClick={()=>setMobileOpen(false)}>Shop</a><a href="#about" onClick={()=>setMobileOpen(false)}>Über Printo</a><a href="#faq" onClick={()=>setMobileOpen(false)}>FAQ</a>
       </nav>
