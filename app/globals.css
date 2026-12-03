@@ -46,3 +46,71 @@
 .category-arrow{position:absolute;right:13px;bottom:14px;color:var(--orange)}
 @media(max-width:850px){.category-section{padding:60px 7% 10px}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.category-section{padding:50px 7% 8px}.category-heading{align-items:flex-start;gap:12px}.category-heading h2{font-size:32px}.category-all{white-space:nowrap;margin-top:18px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{min-height:140px;padding:14px}.category-card small{font-size:9px}}
+
+
+/* Printo brand refresh: charcoal, white and filament orange */
+:root{--orange:#ff7417;--orange-dark:#e85b08;--ink:#f5f5f5;--muted:#aaa;--line:#292929;--cream:#111}
+body{background:#101010;color:#f5f5f5}
+.announcement{background:#f36b12;color:#fff}
+.header{background:rgba(13,13,13,.96);border-bottom:1px solid #292929;backdrop-filter:blur(16px)}
+.logo{display:flex;align-items:center}
+.logo img{display:block;width:148px;height:auto}
+.nav{color:#d0d0d0}
+.searchbox{color:#aaa}.searchbox input{background:transparent;color:#fff}.searchbox input::placeholder{color:#858585}
+.icon-btn{color:#f4f4f4}
+.hero{background:radial-gradient(ellipse at 78% 45%,#292018 0%,#151515 36%,#101010 72%)}
+.hero-copy>p{color:#b4b4b4}
+.hero-art{background:radial-gradient(circle at 50% 40%,#34302c 0%,#1c1c1c 48%,#111 100%);border:1px solid #333;border-radius:4px}
+.orange-orb{background:#ff7417;opacity:.22}
+.orb-two{background:#ff7417;opacity:.18}
+.hero-product{filter:drop-shadow(0 22px 22px #000)}
+.product-arch{border-color:#f3f3f3;box-shadow:inset 4px 0 10px #aaa}
+.product-object{background:linear-gradient(100deg,#fff,#bdbdbd);box-shadow:inset -7px 0 10px #999}
+.object-slot{background:#777}
+.product-base{background:linear-gradient(#eee,#999)}
+.floating-label{color:#c1a18c}
+.trust-strip{background:#151515;border-color:#2d2d2d}
+.trust-strip span{color:#c4c4c4}
+.category-section,.shop-section{background:#101010}
+.category-heading h2,.section-top h2,.feature h2,.newsletter h2{color:#f5f5f5}
+.category-card{background:linear-gradient(145deg,#202020,#151515);border-color:#343434;color:#f5f5f5}
+.category-card small{color:#aaa}
+.category-icon{background:#382113}
+.category-all{color:#ff8a3d}
+.filter{background:#171717;border-color:#393939;color:#ccc}
+.filter.active,.filter:hover{background:#f36b12;border-color:#f36b12;color:white}
+.product-image{background:#242424;border:1px solid #303030}
+.product-image img{mix-blend-mode:normal}
+.product-tag{background:#171717;color:#ff8a3d}
+.quick-add{background:#f36b12;color:#fff}
+.quick-add:hover{background:#fff;color:#111}
+.product-meta{color:#aaa}
+.product-meta span:last-child{color:#fff}
+.product-card>p{color:#aaa}
+.add-link{color:#ff8a3d}
+.empty-search{color:#bbb}
+.feature{background:#171717}
+.feature-image{background:radial-gradient(circle at 50% 45%,#392216,#181818 70%)}
+.feature-shape{background:linear-gradient(135deg,#ff8a20,#e95608);box-shadow:24px 28px 0 #4b2b18}
+.feature-stamp{color:#c6a58e}
+.feature-copy>p{color:#b4b4b4}
+.text-link{border-color:#555;color:#f1f1f1}
+.newsletter{background:#101010}
+.newsletter>p{color:#aaa}
+.btn-dark{background:#f36b12;color:#fff}
+.btn-dark:hover{background:#fff;color:#111}
+footer{background:#090909;border-top:1px solid #292929}
+.footer-main{border-color:#292929}
+.footer-main>p,.footer-links{color:#aaa}
+.footer-bottom{color:#777}
+.legal-placeholder{color:#777}
+.cart-drawer{background:#171717;color:#f5f5f5}
+.cart-head{border-color:#333}
+.cart-item{border-color:#333}
+.cart-item-info h3{color:#fff}
+.cart-summary{border-color:#333}
+.cart-summary small,.checkout-hint{color:#aaa}
+.quantity button{background:#292929;color:#fff}
+.overlay{background:#000b}
+.toast{background:#f36b12;color:#fff}
+@media(max-width:700px){.header{background:#0d0d0d}.nav{background:#111;border-top:1px solid #292929}.logo img{width:128px}}
