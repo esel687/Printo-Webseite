@@ -1,14 +1,7 @@
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
 
-const catalog = {
-  1: { name: "Orbit Headset Stand", amount: 2490 },
-  2: { name: "Arc Desk Organizer", amount: 1490 },
-  3: { name: "Loop Cable Holder", amount: 690 },
-  4: { name: "Pixel Controller Dock", amount: 1990 },
-  5: { name: "Pebble Planter", amount: 1290 },
-  6: { name: "Flex Fidget", amount: 890 },
-} as const;
+const catalog: Record<number, { name: string; amount: number }> = {};
 
 export async function POST(request: Request) {
   const secretKey = process.env.STRIPE_SECRET_KEY;
