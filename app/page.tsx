@@ -12,7 +12,14 @@ const products: Product[] = [
   { id: 5, name: "Pebble Planter", category: "Wohnen", price: 12.90, description: "Ein ruhiger Akzent für Pflanzen und kleine Räume.", image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1000&q=85" },
   { id: 6, name: "Flex Fidget", category: "Fidget Toys", price: 8.90, description: "Ein bewegliches kleines Objekt für kreative Pausen.", image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1000&q=85" }
 ];
-const categories = ["Alle", "Gaming", "Gadgets", "Schreibtisch", "Wohnen", "Fidget Toys"];
+const categories = ["Alle", "Gaming", "Fidget Toys", "Gadgets", "Schreibtisch", "Wohnen"];
+const categoryDetails: Record<string, { icon: string; subtitle: string }> = {
+  "Gaming": { icon: "🎮", subtitle: "Ständer, Docks & Setup-Zubehör" },
+  "Fidget Toys": { icon: "🌀", subtitle: "Bewegliche Designs zum Spielen" },
+  "Gadgets": { icon: "✨", subtitle: "Clevere kleine Alltagshelfer" },
+  "Schreibtisch": { icon: "🖥️", subtitle: "Mehr Ordnung am Arbeitsplatz" },
+  "Wohnen": { icon: "🏠", subtitle: "Besondere Stücke für dein Zuhause" }
+};
 
 export default function Home() {
   const [cart, setCart] = useState<Record<number, number>>({});
@@ -71,6 +78,11 @@ export default function Home() {
     </section>
 
     <section className="trust-strip"><div><strong>01</strong><span>Mit Liebe gestaltet</span></div><div><strong>02</strong><span>Auf Bestellung gefertigt</span></div><div><strong>03</strong><span>Für deinen Alltag gemacht</span></div></section>
+
+    <section className="category-section" aria-label="Produktkategorien">
+      <div className="category-heading"><div><div className="eyebrow">FINDE DEINEN STYLE</div><h2>Shop nach <em>Kategorie.</em></h2></div><button className="category-all" onClick={()=>{setCategory("Alle");document.getElementById("shop")?.scrollIntoView({behavior:"smooth"});}}>Alle Produkte <ArrowRight size={15}/></button></div>
+      <div className="category-grid">{categories.filter(c=>c!=="Alle").map(c=><button className={category===c?"category-card selected":"category-card"} key={c} onClick={()=>{setCategory(c);document.getElementById("shop")?.scrollIntoView({behavior:"smooth"});}}><span className="category-icon">{categoryDetails[c].icon}</span><strong>{c}</strong><small>{categoryDetails[c].subtitle}</small><span className="category-arrow"><ArrowRight size={16}/></span></button>)}</div>
+    </section>
 
     <section className="shop-section" id="shop"><div className="section-top"><div><div className="eyebrow">DER PRINTO SHOP</div><h2>Kleine Dinge.<br/><em>Große Freude.</em></h2></div><p>Finde dein neues Lieblingsstück – von praktischen Helfern bis zu besonderen Designobjekten.</p></div>
       <div className="filters">{categories.map(c=><button key={c} className={category===c?"filter active":"filter"} onClick={()=>setCategory(c)}>{c}</button>)}</div>
